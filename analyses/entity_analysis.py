@@ -88,7 +88,8 @@ def sentences_mentioning(names: list[str], sentences: list[str]) -> dict:
 
     result = {}
     for name in names:
-        matching = [sentence for sentence in sentences if name in sentence]
+        name_pattern = re.compile(rf"\b{re.escape(name)}\b")
+        matching = [sentence for sentence in sentences if name_pattern.search(sentence)]
         if not matching:
             result[name] = {"all": [], "shortest": None, "longest": None}
             continue
@@ -147,11 +148,13 @@ def analyze_entity(name: str, sentences: list[str], corpus, top_n: int = 10) -> 
                 nouns.append(token)
 
     entities = extract_named_entities(tagged_sentences)
+    related_people = [person for person in entities["PERSON"] if person != name]
+    related_locations = [location for location in entities["GPE"] if location != name]
     dates = [date for sentence in sentences for date in _extract_dates(sentence)]
 
     return {
-        "related_people": Counter(entities["PERSON"]).most_common(top_n),
-        "related_locations": Counter(entities["GPE"]).most_common(top_n),
+        "related_people": Counter(related_people).most_common(top_n),
+        "related_locations": Counter(related_locations).most_common(top_n),
         "top_verbs": Counter(verbs).most_common(top_n),
         "top_nouns": Counter(nouns).most_common(top_n),
         "dates": Counter(dates).most_common(top_n),

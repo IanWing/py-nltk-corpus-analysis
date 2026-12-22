@@ -46,6 +46,12 @@ def test_most_probable_sentence_probability_resets_between_sentences():
     assert result == sentences[0]
 
 
+def test_sentences_mentioning_matches_whole_words_only():
+    sentences = ["Ann went home.", "The Announcement was late."]
+    result = entity_analysis.sentences_mentioning(["Ann"], sentences)
+    assert result["Ann"]["all"] == ["Ann went home."]
+
+
 def test_analyze_entity_returns_expected_keys(alice_corpus):
     names = entity_analysis.top_person_names(alice_corpus, top_n=3)
     assert names
@@ -66,3 +72,10 @@ def test_analyze_returns_dict_keyed_by_name(alice_corpus):
         assert isinstance(name, str)
         assert "shortest_sentence" in entry
         assert "longest_sentence" in entry
+
+
+def test_analyze_excludes_entity_from_its_own_relations(alice_corpus):
+    result = entity_analysis.analyze(alice_corpus, top_n=3)
+    for name, entry in result.items():
+        assert name not in [person for person, _ in entry["related_people"]]
+        assert name not in [location for location, _ in entry["related_locations"]]
