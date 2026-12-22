@@ -36,12 +36,12 @@ def print_basic_stats_comparison(results1: dict, name1: str, results2: dict, nam
     _section_header("Verb/noun ratio")
     _compare_values(name1, results1["verb_noun_ratio"], name2, results2["verb_noun_ratio"], "verb/noun ratio")
 
-    for label, results, name in [("first", results1, name1), ("second", results2, name2)]:
+    for results, name in [(results1, name1), (results2, name2)]:
         _section_header(f"Most frequent PoS tags ({name})")
         for rank, (tag, count) in enumerate(results["most_common_pos_tags"], start=1):
             print(f"{rank}.\t{tag}\tfrequency: {count}")
 
-    for label, results, name in [("first", results1, name1), ("second", results2, name2)]:
+    for results, name in [(results1, name1), (results2, name2)]:
         _section_header(f"Most likely PoS bigrams ({name})")
         for rank, (bigram, probability) in enumerate(results["most_likely_pos_bigrams"], start=1):
             print(f"{rank}.\t{bigram}\tconditional probability: {probability:.2f}")
@@ -77,7 +77,7 @@ def print_entity_analysis(results: dict, corpus_name: str) -> None:
         print(f"\n--- {name} ---")
 
         if entry["shortest_sentence"]:
-            print(f"Shortest sentence:  \"{entry['shortest_sentence']}\"")
+            print(f"Shortest sentence: \"{entry['shortest_sentence']}\"")
         if entry["longest_sentence"]:
             print(f"Longest sentence: \"{entry['longest_sentence']}\"")
 

@@ -1,8 +1,9 @@
-import nltk
+import re
 from collections import Counter
 
+import nltk
+
 sent_tokenizer = nltk.data.load("tokenizers/punkt/english.pickle")
-import re
 
 def _normalize_text(text: str) -> str:
     # Collapse single newlines into spaces, but preserve blank lines

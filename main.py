@@ -29,7 +29,7 @@ def run_entities(filepath1: str, filepath2: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Compare two text files using basic linguistic statistics or entity analysis"
-    ) 
+    )
     #@TODO: add sentiment analysis like on the other side project
     
     parser.add_argument("mode", choices=["stats", "entities"], help="which analysis to run")
