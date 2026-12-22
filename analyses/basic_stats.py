@@ -60,12 +60,11 @@ def most_likely_pos_bigrams(corpus, top_n: int = 10) -> list[tuple[tuple[str, st
     #  |top_n| PoS bigrams with the highest conditional probability --- P(second_tag | first_tag)
 
     pos_sequence = _pos_sequence(corpus)
-    pos_bigrams = list(bigrams(pos_sequence))
+    bigram_freqs = Counter(bigrams(pos_sequence))
     pos_tag_freq = Counter(pos_sequence)
 
     conditional_probs = {}
-    for bigram in set(pos_bigrams):
-        bigram_freq = pos_bigrams.count(bigram)
+    for bigram, bigram_freq in bigram_freqs.items():
         first_tag_freq = pos_tag_freq[bigram[0]]
         conditional_probs[bigram] = bigram_freq / first_tag_freq
 
