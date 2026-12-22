@@ -46,13 +46,12 @@ def test_most_probable_sentence_probability_resets_between_sentences():
     assert result == sentences[0]
 
 
-def test_analyze_entity_returns_expected_keys(sample_corpus):
-    names = entity_analysis.top_person_names(sample_corpus, top_n=3)
-    if not names:
-        return  # no named entities in this sample text; nothing to test here
+def test_analyze_entity_returns_expected_keys(alice_corpus):
+    names = entity_analysis.top_person_names(alice_corpus, top_n=3)
+    assert names
     name = names[0]
-    sentence_map = entity_analysis.sentences_mentioning([name], sample_corpus.sentences)
-    result = entity_analysis.analyze_entity(name, sentence_map[name]["all"], sample_corpus)
+    sentence_map = entity_analysis.sentences_mentioning([name], alice_corpus.sentences)
+    result = entity_analysis.analyze_entity(name, sentence_map[name]["all"], alice_corpus)
     expected_keys = {
         "related_people", "related_locations", "top_verbs",
         "top_nouns", "dates", "most_probable_sentence",
@@ -60,9 +59,9 @@ def test_analyze_entity_returns_expected_keys(sample_corpus):
     assert set(result.keys()) == expected_keys
 
 
-def test_analyze_returns_dict_keyed_by_name(sample_corpus):
-    result = entity_analysis.analyze(sample_corpus, top_n=3)
-    assert isinstance(result, dict)
+def test_analyze_returns_dict_keyed_by_name(alice_corpus):
+    result = entity_analysis.analyze(alice_corpus, top_n=3)
+    assert result
     for name, entry in result.items():
         assert isinstance(name, str)
         assert "shortest_sentence" in entry
