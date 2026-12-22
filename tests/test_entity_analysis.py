@@ -21,23 +21,23 @@ def test_sentences_mentioning_handles_single_match(sample_corpus):
 
 
 def test_extract_dates_finds_known_formats():
-    text = "The meeting is on March 5, 2024, right after Monday's call, or on 03/05/2024."
-    dates = entity_analysis._extract_dates(text)
-    assert len(dates) > 0
+    assert entity_analysis._extract_dates("It was March 5, 2024.")
+    assert entity_analysis._extract_dates("See you on Monday.")
+    assert entity_analysis._extract_dates("Due 03/05/2024")
 
 
 def test_extract_dates_empty_on_dateless_text():
-    text = "The quick brown fox jumps over the lazy dog."
+    text = "Alice was beginning to get very tired of sitting by her sister on the bank."
     dates = entity_analysis._extract_dates(text)
     assert dates == []
 
 
-def test_most_probable_sentence_probability_resets_between_sentences():
+def test_most_probable_sentence_prefers_common_words():
     from collections import Counter
 
     sentences = [
-        "the the the the the the the the", # 8 tokens, all very common
-        "xylophone quixotic zephyr umbrella", # 4 tokens, rare -> filtered out by length anyway
+        "the the the the the the the the",
+        "xylophone quixotic zephyr umbrella",
     ]
     token_frequencies = Counter({"the": 100, "xylophone": 1, "quixotic": 1, "zephyr": 1, "umbrella": 1})
     total_tokens = 104
