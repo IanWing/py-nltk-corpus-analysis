@@ -1,4 +1,4 @@
-# py-nltk-analysis
+# py-nltk-corpus-analysis
 
 A comparative linguistic analysis tool for English text files, built on top of [NLTK](https://www.nltk.org/).
 Given two text files, it computes and prints either general linguistic statistics or entity-focused insights, side by side.
@@ -7,9 +7,10 @@ This project started as a computational linguistics exam assignment in 2020, and
 
 ## What it does
 
-Two independent analysis, run against a pair of text files:
+Two independent analyses, run against a pair of text files:
 
 **`stats`** - general linguistic statistics:
+
 - Sentence and token counts, average sentence/token length
 - Vocabulary growth over the length of the text
 - Verb/noun ratio
@@ -18,6 +19,7 @@ Two independent analysis, run against a pair of text files:
 - Strongest PoS associations (Local Mutual Information)
 
 **`entities`** - named-entity-focused analysis:
+
 - The most frequently mentioned people in each text
 - For each person: related people, locations, verbs, nouns, and dates found in the sentences that mention them
 - The shortest and longest sentence mentioning each person
@@ -42,7 +44,6 @@ python scripts/setup_nltk_data.py
 
 The setup script downloads all NLTK data resources the project depends on (tokenizer, PoS tagger, NER chunker, word list) in one go.
 
-
 ### Troubleshooting
 
 **`ImportError: Blocked import ... from current working directory`**
@@ -57,7 +58,6 @@ Work around it by disabling the check for your session before running
 any NLTK-related command:
 
 ```bash
-
 # Windows (PowerShell)
 $env:NLTK_DISABLE_IMPORT_SECURITY = "1"
 
@@ -75,21 +75,22 @@ python main.py entities file1.txt file2.txt
 Both files must be plain-text, UTF-8 encoded, in English (the underlying NLTK models are English-only).
 
 Example:
+
 ```bash
 python main.py stats tests/sample/corpus-1.txt tests/sample/corpus-2.txt
 ```
 
-*Please note that the files corpus-1 and corpus-2 provided are fully AI generated, while Alice in Wonderland and Through the Looking-Glass are provided by the Gutemberg Project.*
+*Please note that the files corpus-1 and corpus-2 provided are fully AI generated, while Alice in Wonderland and Through the Looking-Glass are provided by Project Gutenberg.*
 
 ## Notes and known limitations
 
 - **The project was originally developed in 2020** by me, while I was much inexperienced. The main outcome of the project was to interface with one or more corpora and create a basic study for them, with simple data analysis.
   - In **August 2026**, I made a major refactor to improve repository structure and maintainability.
-- This repository was created exclusively for the Computation Linguistics exam and is intended solely for *educational and demonstrative purposes*.
+- This repository was created exclusively for the Computational Linguistics exam and is intended solely for *educational and demonstrative purposes*.
 
 ## License
 
-This project builds on NLTK (Apache License 2.0). See NLTK's own licensing for the underlying models and corpora. The corpora offered
+This project builds on NLTK (Apache License 2.0). See NLTK's own licensing for the underlying models and corpora. The licensing of the sample corpora shipped in `tests/sample/` is described below.
 
 ### Sample data
 
@@ -97,8 +98,8 @@ The sample corpora in `tests/sample/` derived from Project Gutenberg texts
 (*Alice's Adventures in Wonderland* and *Through the Looking-Glass* by Lewis
 Carroll) are in the public domain in the United States. The original,
 unmodified e-book files are available free of charge at
-https://www.gutenberg.org — see the Project Gutenberg License at
-https://www.gutenberg.org/policy/license.html for redistribution terms.
+<https://www.gutenberg.org>. See the Project Gutenberg License at
+<https://www.gutenberg.org/policy/license.html> for redistribution terms.
 
 The versions used here have been stripped of Project Gutenberg's standard
 header/footer for text-processing purposes.
