@@ -36,7 +36,7 @@ def extract_named_entities(tagged_sentences) -> dict:
     return entities_by_type
 
 def _resolve_entity_type_conflicts(entities_per_sentence: list[dict]) -> list[dict]:
-    # keeps each name only under the type it was tagged as more often, corpus-wide.
+    # names tagged as both PERSON and GPE go with whichever tag is more frequent
     person_counts = Counter(
         name for entry in entities_per_sentence for name in entry["PERSON"]
     )
@@ -71,7 +71,7 @@ def _entities_per_sentence(corpus) -> list[dict]:
 
 
 def top_person_names(corpus, entities_per_sentence: list[dict] | None = None, top_n: int = 10) -> list[str]:
-    # The top_n most frequently mentioned person names in the corpus, based on NER over each individually tagged sentence.
+    # top_n most mentioned people (NER done sentence by sentence)
 
     if entities_per_sentence is None:
         entities_per_sentence = _entities_per_sentence(corpus)

@@ -6,16 +6,16 @@ import nltk
 sent_tokenizer = nltk.data.load("tokenizers/punkt/english.pickle")
 
 def _normalize_text(text: str) -> str:
-    # Collapse single newlines into spaces, but preserve blank lines
+    # single newlines become spaces, blank lines stay
     text = re.sub(r"(?<!\n)\n(?!\n)", " ", text)
 
-    # Remove markers: _word_ -> word
+    # _word_ -> word
     text = re.sub(r"_(\w[\w\s]*?)_", r"\1", text)
 
-    # Remove notes: [Illustration], [Sidenote: ...]
+    # remove notes ([Illustration], [Sidenote: ...])
     text = re.sub(r"\[.*?\]", "", text)
 
-    # Collapse multiple spaces created by the above into one
+    # extra spaces left from the steps above
     text = re.sub(r" {2,}", " ", text)
 
     return text.strip()
@@ -54,7 +54,7 @@ class Corpus:
 
     @property
     def token_frequencies(self):
-        #counter of token frequencies, for O(1) lookups instead of list.count()
+        #token frequencies, much faster than list.count()
         if self._token_frequencies is None:
             self._token_frequencies = Counter(self.tokens)
         return self._token_frequencies
