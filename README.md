@@ -5,6 +5,8 @@ Given two text files, it computes and prints either general linguistic statistic
 
 This project started as a computational linguistics exam assignment in 2020, and has since been rewritten from scratch with a modular architecture, proper caching and with better integration of python's tools.
 
+![Stats and entity analysis comparing Alice's Adventures in Wonderland and Through the Looking-Glass](docs/showcase.png)
+
 ## What it does
 
 Two independent analyses, run against a pair of text files:
